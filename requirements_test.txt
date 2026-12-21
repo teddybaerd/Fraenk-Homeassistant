@@ -1,0 +1,7 @@
+# Keep the official test package and frontend aligned with Home Assistant.
+pytest-homeassistant==2026.12.2
+home-assistant-frontend==20261125.5
+
+# Match HA 2026.12.2 package_constraints.txt for the Bluetooth test fixture.
+habluetooth==7.2.1
+bluetooth-auto-recovery==1.6.4
