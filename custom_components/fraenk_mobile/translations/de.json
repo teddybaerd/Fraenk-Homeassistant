@@ -63,7 +63,10 @@
         "name": "Abrechnungszeitraum endet"
       },
       "last_update": {
-        "name": "Letzte Aktualisierung bei fraenk"
+        "name": "Letzte Änderung bei fraenk"
+      },
+      "last_fetch": {
+        "name": "Letzter Datenabruf"
       }
     }
   }

@@ -58,6 +58,21 @@ async def test_mfa_setup_sensors_diagnostics_and_unload(hass):
             assert entity_id is not None
             assert float(hass.states.get(entity_id).state) == pytest.approx(expected)
 
+        fetch_id = registry.async_get_entity_id(
+            "sensor", DOMAIN, f"{entry.unique_id}_test-contract_0_last_fetch"
+        )
+        assert fetch_id is not None
+        coordinator = entry.runtime_data
+        first_fetch = hass.states.get(fetch_id).state
+        assert first_fetch not in ("unknown", "unavailable")
+
+        # A failed refresh keeps the last successful retrieval time.
+        with patch.object(FraenkApi, "async_get_consumption", side_effect=FraenkConnectionError):
+            await coordinator.async_refresh()
+            await hass.async_block_till_done()
+        assert coordinator.last_update_success is False
+        assert hass.states.get(fetch_id).state == first_fetch
+
         diagnostics = await async_get_config_entry_diagnostics(hass, entry)
         for private in (USERNAME, PASSWORD, TOKENS["refresh_token"], TOKENS["customerId"], "test-contract"):
             assert private not in repr(diagnostics)

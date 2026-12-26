@@ -31,7 +31,16 @@ Für jeden erkannten Vertrag bzw. Datenpass werden folgende Sensoren angelegt:
 | Datenvolumen gesamt | 25 GB |
 | Verbrauch | 42 % |
 | Abrechnungszeitraum endet | 31.07.2026, 23:59:59 |
-| Letzte Aktualisierung bei fraenk | standardmäßig deaktiviert |
+| Letzte Änderung bei fraenk (Diagnose) | standardmäßig deaktiviert |
+| Letzter Datenabruf (Diagnose) | 26.12.2026, 09:16:24 |
+
+**Letzte Änderung bei fraenk** ist der Zeitstempel, den fraenk selbst zu den
+Verbrauchsdaten liefert. Er kann auch Wochen alt sein, obwohl der Abruf
+funktioniert.
+
+**Letzter Datenabruf** zeigt, wann Home Assistant zuletzt erfolgreich Daten von
+fraenk erhalten hat. Schlägt ein Abruf fehl, bleibt die letzte erfolgreiche Zeit
+stehen. Nach einem Neustart wird sie beim ersten erfolgreichen Abruf neu gesetzt.
 
 ## Installation über HACS
 
