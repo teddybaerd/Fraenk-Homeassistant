@@ -8,7 +8,10 @@ from typing import Any
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed
-from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.helpers.update_coordinator import (
+    TimestampDataUpdateCoordinator,
+    UpdateFailed,
+)
 
 from .api import (
     FraenkApi,
@@ -21,7 +24,7 @@ from .const import DEFAULT_SCAN_INTERVAL, DOMAIN
 _LOGGER = logging.getLogger(__name__)
 
 
-class FraenkCoordinator(DataUpdateCoordinator[list[dict[str, Any]]]):
+class FraenkCoordinator(TimestampDataUpdateCoordinator[list[dict[str, Any]]]):
     """Coordinate fraenk API updates."""
 
     config_entry: ConfigEntry

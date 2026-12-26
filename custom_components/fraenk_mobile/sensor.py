@@ -112,6 +112,15 @@ SENSORS: tuple[FraenkSensorDescription, ...] = (
 )
 
 
+LAST_FETCH = FraenkSensorDescription(
+    key="last_fetch",
+    translation_key="last_fetch",
+    device_class=SensorDeviceClass.TIMESTAMP,
+    entity_category=EntityCategory.DIAGNOSTIC,
+    value_fn=lambda data: None,  # Value comes from the coordinator.
+)
+
+
 async def async_setup_entry(
     hass: HomeAssistant,
     entry: ConfigEntry,
@@ -125,6 +134,10 @@ async def async_setup_entry(
             FraenkSensor(coordinator, entry, data_pass, description)
             for description in SENSORS
         )
+    entities.extend(
+        FraenkLastFetchSensor(coordinator, entry, data_pass, LAST_FETCH)
+        for data_pass in coordinator.data
+    )
     async_add_entities(entities)
 
 
@@ -195,3 +208,21 @@ class FraenkSensor(CoordinatorEntity[FraenkCoordinator], SensorEntity):
             "type": data_pass.get("type"),
         }
 
+
+class FraenkLastFetchSensor(FraenkSensor):
+    """Time of the last successful data retrieval by Home Assistant."""
+
+    @property
+    def available(self) -> bool:
+        """Keep the last successful time visible while updates fail."""
+        return self.coordinator.last_update_success_time is not None
+
+    @property
+    def native_value(self) -> datetime | None:
+        """Return the time of the last successful retrieval."""
+        return self.coordinator.last_update_success_time
+
+    @property
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """The retrieval time has no data pass attributes."""
+        return {}

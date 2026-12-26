@@ -63,7 +63,10 @@
         "name": "Billing period ends"
       },
       "last_update": {
-        "name": "Last update at fraenk"
+        "name": "Last change at fraenk"
+      },
+      "last_fetch": {
+        "name": "Last data retrieval"
       }
     }
   }
