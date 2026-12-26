@@ -42,16 +42,21 @@ funktioniert.
 fraenk erhalten hat. Schlägt ein Abruf fehl, bleibt die letzte erfolgreiche Zeit
 stehen. Nach einem Neustart wird sie beim ersten erfolgreichen Abruf neu gesetzt.
 
-## Installation über HACS
+## Installation über den Marketplace
 
-1. Öffne **HACS → Integrationen**.
-2. Öffne das Menü oben rechts und wähle **Benutzerdefinierte Repositories**.
-3. Trage die URL dieses GitHub-Repositorys ein.
-4. Wähle als Kategorie **Integration**.
-5. Installiere **fraenk Mobile** und starte Home Assistant neu.
-6. Öffne **Einstellungen → Geräte & Dienste → Integration hinzufügen**.
-7. Suche nach **fraenk Mobile** und melde dich an.
-8. Gib die per SMS empfangene mTAN ein.
+[![Repository im Marketplace öffnen](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=teddybaerd&repository=Fraenk-Homeassistant&category=integration)
+
+Oder manuell:
+
+1. Öffne **Einstellungen → Marketplace**.
+2. Wähle oben rechts **Add from link** (Über Link hinzufügen).
+3. Trage `https://github.com/teddybaerd/Fraenk-Homeassistant` ein und wähle **Hinzufügen**.
+4. Installiere **fraenk Mobile** und starte Home Assistant neu, falls du dazu aufgefordert wirst.
+5. Öffne **Einstellungen → Geräte & Dienste → Integration hinzufügen**.
+6. Suche nach **fraenk Mobile**, melde dich an und gib die per SMS empfangene mTAN ein.
+
+Für eigene Repositories fragt der Marketplace einmalig nach einer GitHub-Verknüpfung.
+Vor Home Assistant 2026.11 heißt der Marketplace noch HACS.
 
 Alternativ kann der Ordner `custom_components/fraenk_mobile` manuell nach
 `/config/custom_components/fraenk_mobile` kopiert werden.
